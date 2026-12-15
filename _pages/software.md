@@ -53,6 +53,6 @@ author_profile: false
   <div class="sw-item">
     <div class="sw-head"><span class="sw-name">NeuroMAS</span><span class="sw-lang">Python</span></div>
     <p>Treats multi-agent LLM systems as neural networks and trains them with joint reinforcement learning.</p>
-    <div class="sw-meta">Paper: <a href="https://arxiv.org/abs/2605.16757"><em>NeuroMAS</em></a>, STAI-X 2026 <span class="pub-links"><a href="https://github.com/haoranlustat/NeuroMAS">Code</a></span></div>
+    <div class="sw-meta">Paper: <a href="https://proceedings.mlr.press/v335/lu26b.html"><em>NeuroMAS</em></a>, STAI-X 2026 <span class="pub-links"><a href="https://github.com/haoranlustat/NeuroMAS">Code</a></span></div>
   </div>
 </div>
