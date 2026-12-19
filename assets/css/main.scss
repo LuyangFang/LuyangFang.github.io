@@ -246,6 +246,59 @@
 }
 .sw-meta { font-size: 0.82em; color: #5d6b7e; a { text-decoration: none; } .pub-links a { text-decoration: none; } }
 
+/* Teaching page */
+.tc-sub { margin: -0.3rem 0 0.9rem; color: #5d6b7e; font-size: 0.85em; }
+.tc-sub i { margin-right: 0.45em; color: #5274ad; }
+.tc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: 0.75rem;
+}
+.tc-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 0.85rem 1rem 0.9rem;
+  border: 1px solid #e3e8f0;
+  border-top: 3px solid #5274ad;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(26, 45, 78, 0.05);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.tc-item:hover { box-shadow: 0 4px 14px rgba(26, 45, 78, 0.1); transform: translateY(-1px); }
+.tc-code {
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+  background: #eef3fc;
+  color: #34508a;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.tc-name { color: #243651; font-size: 0.98em; font-weight: 700; line-height: 1.4; }
+.tc-tag {
+  margin-left: 0.3em;
+  padding: 0.05em 0.5em;
+  border-radius: 4px;
+  background: #e8f6f4;
+  color: #1f6f6b;
+  font-size: 0.68em;
+  font-weight: 700;
+  vertical-align: 0.12em;
+}
+.tc-terms { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; padding-top: 0.15rem; }
+.tc-terms span {
+  padding: 0.05em 0.55em;
+  border: 1px solid #e3e8f0;
+  border-radius: 4px;
+  color: #5d6b7e;
+  font-size: 0.74em;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Contact page */
 .contact-card {
   display: grid;
