@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The resident · Luyang Fang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{ /* the same quiet academic site as the homepage: one 640px left-aligned column, serif text, thin sans headings, hairlines. Each page has one live element; its two colours are the teal and amber of the homepage portrait */
+  --bg:#f6f6f4;--ink:#161a1d;--muted:#5e666c;--line:#d9dcda;--accent:#1f6f78;--amber:#a9661c;
+  --sans:"Jost","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Newsreader","Songti SC","Noto Serif CJK SC",Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0e11;--ink:#e9e4da;--muted:#9aa2a6;--line:#252b30;--accent:#7fc4c9;--amber:#e8a04c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0e11;--ink:#e9e4da;--muted:#9aa2a6;--line:#252b30;--accent:#7fc4c9;--amber:#e8a04c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.62 var(--serif);-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:28px 20px 72px}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top a{color:inherit;text-decoration:none}.top nav a:hover,.top a.name:hover{color:var(--ink)}a.btn{display:inline-block;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.top .name{font:300 21px/1.2 var(--sans);letter-spacing:.05em}
+.top nav{display:flex;gap:16px;font:400 14px/1.4 var(--sans);color:var(--muted)}
+.tag{display:inline-block;font:400 11px/1 var(--sans);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 8px;white-space:nowrap}
+h1{font:300 clamp(28px,8vw,36px)/1.16 var(--sans);letter-spacing:.03em;margin-top:34px;text-wrap:balance}
+.lede{margin-top:12px;max-width:34em}
+.sec{margin-top:44px}
+.sec>h2{font:500 15px/1.3 var(--sans);letter-spacing:.04em;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sans{font:400 13.5px/1.55 var(--sans);color:var(--muted)}
+.fig{margin-top:22px}
+.fig canvas{display:block;width:100%}
+.figcap{margin-top:10px;font:400 13px/1.55 var(--sans);color:var(--muted)}
+.figcap b{font-weight:500;color:var(--ink)}
+.key{display:inline-block;width:.7em;height:.7em;margin-right:.35em;background:var(--accent)}
+.key.amber{background:var(--amber)}.key.open{background:none;box-shadow:inset 0 0 0 1px var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.btn{appearance:none;font:400 14px/1 var(--sans);color:var(--ink);background:none;border:1px solid var(--muted);border-radius:6px;padding:10px 14px;cursor:pointer}
+.btn:hover,.btn[aria-pressed="true"]{border-color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.4;cursor:default}
+.text{appearance:none;background:none;border:0;padding:0;font:inherit;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:32px;margin:0;background:transparent;cursor:pointer}
+.range::-webkit-slider-runnable-track{height:1px;background:var(--muted)}
+.range::-moz-range-track{height:1px;background:var(--muted)}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--accent);border:0}
+.range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);border:0}
+.notes{margin-top:56px;font:400 14px/1.7 var(--sans);color:var(--muted)}
+.notes summary{display:inline-block;cursor:pointer;list-style:none;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.notes summary::-webkit-details-marker{display:none}
+.notes summary::after{content:" +"}
+.notes[open] summary::after{content:" \2212"}
+.notes p,.notes ul{margin-top:10px}
+.notes ul{padding-left:1.15em;display:flex;flex-direction:column;gap:6px}
+#world{height:240px;border:1px solid var(--line);border-radius:3px;touch-action:none;cursor:crosshair}
+.state{margin-top:12px}
+.two{display:grid;grid-template-columns:1fr;gap:26px;margin-top:30px}
+@media (min-width:560px){.two{grid-template-columns:1fr auto;align-items:start}}
+#curve{height:170px}
+.pc{display:flex;gap:16px;align-items:center}
+#dial{flex:none;width:116px;height:116px}
+.pc p{font:400 13px/1.7 var(--sans);color:var(--muted)}
+.life{margin-top:30px}
+.acts{margin-top:18px}
+</style>
+<header class="top">
+  <a class="name" href="/">Luyang Fang</a>
+  <nav aria-label="Site"><a href="/">Home</a><a href="/playground/">Playground</a></nav>
+</header>
+
+<h1>The resident</h1>
+<p class="lede">A small RL agent lives on this site. It starts out turning at random and learns, by Q-learning, to follow your finger or cursor. It is the same creature that sleeps at the bottom of the homepage, with one memory in this browser.</p>
+
+<figure class="fig">
+  <canvas id="world" role="img" aria-label="A small creature chasing a target"></canvas>
+  <p class="state sans" id="epsLine"></p>
+</figure>
+
+<div class="two">
+  <figure>
+    <div class="fig" style="margin-top:0"><canvas id="curve" role="img" aria-label="Learning curve: mean reward rising with training steps"></canvas></div>
+    <p class="figcap"><b>Learning curve.</b> Mean reward per 200 steps: 0 is a random walk, 1 is a beeline for the target.</p>
+  </figure>
+  <figure>
+    <div class="pc">
+      <canvas id="dial" role="img" aria-label="Learned policy: the action it takes for each direction of the target"></canvas>
+      <p><span class="key amber"></span>Turn left<br><span class="key open"></span>Go straight<br><span class="key"></span>Turn right</p>
+    </div>
+    <p class="figcap" style="max-width:17em"><b>Policy.</b> What it does by where you are, with straight ahead at the top.</p>
+  </figure>
+</div>
+
+<p class="life" id="life"></p>
+<div class="row acts">
+  <button class="btn" id="fast" type="button" aria-pressed="false">Fast-forward ×8</button>
+  <button class="btn" id="pause" type="button">Pause</button>
+  <button class="btn" id="reset" type="button">Erase its memory</button>
+</div>
+
+<details class="notes">
+  <summary>How this works</summary>
+  <p>Tabular Q-learning. The state is where the target is relative to the creature’s heading (12 directions) and how far away it is (3 bands). The actions are turn left, go straight and turn right. The reward is how much closer a step brings it, with a bonus for a catch. The whole Q-table is 108 numbers.</p>
+  <ul>
+    <li>Over the first 2,000 steps ε falls from 1 to 0.05, so at first it mostly tries things at random; after about half a minute it starts to look competent. Fast-forward skips ahead.</li>
+    <li>Its memory is kept in this browser, so it still knows you next time. Every visitor trains their own copy: sharing one creature among all visitors would need a small server, which a static site does not have.</li>
+  </ul>
+</details>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rng(seed){let s=seed>>>0;return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const INK={};                                    // the theme's colours, read again before each drawing
+function readInk(){const cs=getComputedStyle(document.documentElement);for(const k of ['bg','ink','muted','line','accent','amber','sans'])INK[k]=cs.getPropertyValue('--'+k).trim();return INK}
+const tint=(hex,a)=>{const n=parseInt(hex.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+function fit(cv){                                // size a canvas to its CSS box at the device pixel ratio, and clear it
+  const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(window.devicePixelRatio||1,3);
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);return{g,w,h};
+}
+function axes(g,o){                              // quiet figure axes: left and bottom spines, outward ticks, no gridlines
+  g.strokeStyle=INK.muted;g.fillStyle=INK.muted;g.lineWidth=.75;g.font='12px '+INK.sans;g.setLineDash([]);
+  g.beginPath();g.moveTo(o.x0,o.y0);g.lineTo(o.x0,o.y1);g.lineTo(o.x1,o.y1);g.stroke();
+  g.textAlign='center';g.textBaseline='top';
+  for(const[x,l]of o.xt){g.beginPath();g.moveTo(x,o.y1);g.lineTo(x,o.y1+4);g.stroke();g.fillText(l,x,o.y1+7)}
+  if(o.xlab)g.fillText(o.xlab,(o.x0+o.x1)/2,o.y1+25);
+  g.textAlign='right';g.textBaseline='middle';
+  for(const[y,l]of o.yt){g.beginPath();g.moveTo(o.x0,y);g.lineTo(o.x0-4,y);g.stroke();g.fillText(l,o.x0-7,y)}
+  if(o.ylab){g.save();g.translate(7,(o.y0+o.y1)/2);g.rotate(-Math.PI/2);g.textAlign='center';g.fillText(o.ylab,0,0);g.restore()}
+}
+function onTheme(fn){matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',fn);new MutationObserver(fn).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fn)}
+
+// ---------- the agent: tabular Q-learning ----------
+const NB=12,ND=3,NA=3;                 // bearing bins, distance bins, actions (turn left / straight / turn right)
+const SPEED=2.4,TURN=.16,CATCH=13;     // px per step, radians per step, catch radius
+const ALPHA=.2,GAMMA=.85,EPS_STEPS=2000,EPS_MIN=.05,BUCKET=200;
+let Q=new Float32Array(NB*ND*NA),steps=0,catches=0,visits=0,curve=[],acc=0,accN=0;
+let W=340,Hh=240;
+const agent={x:170,y:120,th:0},target={x:60,y:60,ph:0},pointer={on:false,x:0,y:0,until:0};
+const trail=[];let caught=false,st=null;
+
+const epsNow=()=>Math.max(EPS_MIN,1-steps/EPS_STEPS);
+function observe(){
+  const dx=target.x-agent.x,dy=target.y-agent.y,d=Math.hypot(dx,dy);
+  let b=Math.atan2(dy,dx)-agent.th;b=Math.atan2(Math.sin(b),Math.cos(b));
+  const bi=((Math.round(b/(2*Math.PI/NB))%NB)+NB)%NB,di=d<45?0:d<130?1:2;
+  return{s:bi*ND+di,d};
+}
+const best=s=>{let a=0;for(let k=1;k<NA;k++)if(Q[s*NA+k]>Q[s*NA+a])a=k;return a};
+function respawn(){target.x=16+Math.random()*(W-32);target.y=16+Math.random()*(Hh-32)}
+function step(){
+  const a=Math.random()<epsNow()?(Math.random()*NA)|0:best(st.s);
+  agent.th+=(a-1)*TURN;
+  agent.x=Math.min(W-10,Math.max(10,agent.x+Math.cos(agent.th)*SPEED));
+  agent.y=Math.min(Hh-10,Math.max(10,agent.y+Math.sin(agent.th)*SPEED));
+  if(pointer.on){target.x=pointer.x;target.y=pointer.y}
+  else{target.ph+=.01;target.x=Math.min(W-14,Math.max(14,target.x+Math.cos(target.ph*1.7)));target.y=Math.min(Hh-14,Math.max(14,target.y+Math.sin(target.ph*2.3)))}
+  let n=observe(),r=Math.max(-1.5,Math.min(1.5,(st.d-n.d)/SPEED));
+  if(n.d<CATCH){
+    if(!caught){r+=2;catches++;caught=true}
+    if(!pointer.on){respawn();n=observe();caught=false}
+  }else if(n.d>40)caught=false;
+  let mx=Q[n.s*NA];for(let k=1;k<NA;k++)mx=Math.max(mx,Q[n.s*NA+k]);
+  Q[st.s*NA+a]+=ALPHA*(r+GAMMA*mx-Q[st.s*NA+a]);
+  st=n;steps++;acc+=r;
+  if(++accN===BUCKET){curve.push(acc/BUCKET);acc=0;accN=0;if(curve.length>100)curve.shift()}
+}
+
+// ---------- drawing ----------
+const world=$('world');
+function drawWorld(){
+  const{g,w,h}=fit(world);
+  if(w!==W||h!==Hh){W=w;Hh=h;agent.x=Math.min(W-10,agent.x);agent.y=Math.min(Hh-10,agent.y);target.x=Math.min(W-14,target.x);target.y=Math.min(Hh-14,target.y)}
+  // where it has been
+  g.strokeStyle=INK.muted;g.lineWidth=1;g.lineJoin='round';g.globalAlpha=.45;g.beginPath();
+  trail.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.globalAlpha=1;
+  // the target
+  g.strokeStyle=INK.amber;g.lineWidth=1.25;const R=pointer.on?15:7;
+  g.beginPath();g.arc(target.x,target.y,R,0,7);g.stroke();
+  g.fillStyle=INK.amber;g.beginPath();g.arc(target.x,target.y,2,0,7);g.fill();
+  // the creature: body along its heading, tail, and two eyes that watch the target
+  g.save();g.translate(agent.x,agent.y);g.rotate(agent.th);
+  g.fillStyle=INK.accent;g.beginPath();g.ellipse(-2,0,11,8.5,0,0,7);g.fill();
+  g.beginPath();g.moveTo(-11,0);g.lineTo(-19,-5.5);g.lineTo(-19,5.5);g.closePath();g.fill();
+  const look=Math.atan2(target.y-agent.y,target.x-agent.x)-agent.th;
+  for(const ey of [-4,4]){
+    g.fillStyle='#fff';g.beginPath();g.arc(4.2,ey,3.2,0,7);g.fill();
+    g.fillStyle='#10151a';g.beginPath();g.arc(4.2+Math.cos(look)*1.4,ey+Math.sin(look)*1.4,1.5,0,7);g.fill();
+  }
+  g.restore();
+}
+function drawCurve(){
+  const{g,w,h}=fit($('curve'));if(!w)return;
+  const x0=44,x1=w-22,y0=8,y1=h-42,LO=-.4,HI=1.1;
+  const Y=v=>y0+(y1-y0)*(1-(Math.min(HI,Math.max(LO,v))-LO)/(HI-LO));
+  const total=Math.max(2*BUCKET,Math.floor(steps/BUCKET)*BUCKET),first=Math.max(BUCKET,total-(Math.max(2,curve.length)-1)*BUCKET);
+  const X=s=>x0+(x1-x0)*(total>first?(s-first)/(total-first):0);
+  axes(g,{x0,y0,x1,y1,xt:[[x0,fmt(first)],[x1,fmt(total)]],yt:[0,.5,1].map(v=>[Y(v),String(v)]),xlab:'Training step'});
+  g.strokeStyle=INK.line;g.lineWidth=1;g.beginPath();g.moveTo(x0,Y(0));g.lineTo(x1,Y(0));g.stroke();
+  if(curve.length>1){
+    g.strokeStyle=INK.accent;g.lineWidth=1.5;g.lineJoin='round';g.beginPath();
+    curve.forEach((v,i)=>{const x=X(first+i*BUCKET);i?g.lineTo(x,Y(v)):g.moveTo(x,Y(v))});g.stroke();
+    g.fillStyle=INK.accent;g.beginPath();g.arc(X(first+(curve.length-1)*BUCKET),Y(curve[curve.length-1]),2.5,0,7);g.fill();
+  }
+}
+function drawDial(){
+  const{g,w,h}=fit($('dial'));if(!w)return;
+  const cx=w/2,cy=h/2,r1=w/2-2,r0=r1*.52;
+  for(let b=0;b<NB;b++){
+    const s=b*ND+2,seen=Q[s*NA]!==0||Q[s*NA+1]!==0||Q[s*NA+2]!==0;
+    const mid=-Math.PI/2+b*2*Math.PI/NB,a0=mid-Math.PI/NB+.04,a1=mid+Math.PI/NB-.04;
+    g.beginPath();g.arc(cx,cy,r1,a0,a1);g.arc(cx,cy,r0,a1,a0,true);g.closePath();
+    const a=seen?best(s):-1;
+    if(a===0){g.fillStyle=INK.amber;g.fill()}
+    else if(a===2){g.fillStyle=INK.accent;g.fill()}
+    else{g.strokeStyle=seen?INK.muted:INK.line;g.lineWidth=.75;g.stroke()}
+  }
+  g.fillStyle=INK.muted;g.beginPath();g.moveTo(cx,cy-9);g.lineTo(cx-5,cy+6);g.lineTo(cx+5,cy+6);g.closePath();g.fill();
+}
+const ordinal=n=>{const s=['th','st','nd','rd'],v=n%100;return fmt(n)+(s[(v-20)%10]||s[v]||s[0])};
+function updateUi(){
+  readInk();
+  const e=epsNow();
+  $('epsLine').textContent='Exploration ε = '+e.toFixed(2)+'. '+(e>EPS_MIN?Math.round(e*100)+' per cent of its moves are still random guesses.':'It has learned; only 5 per cent of its moves are still random.')+' Move a finger or cursor inside the frame and it gives chase.';
+  $('life').textContent='It has lived for '+fmt(steps)+' steps and caught its target '+fmt(catches)+(catches===1?' time':' times')+'. This is your '+ordinal(visits)+' visit.';
+  drawCurve();drawDial();
+}
+
+// ---------- memory: this browser only ----------
+const KEY='rl-pet-v1';
+const pack=()=>({q:Array.from(Q,v=>+v.toFixed(4)),steps,catches,visits,curve:curve.map(v=>+v.toFixed(3))});
+function unpack(d){
+  if(!d||!Array.isArray(d.q)||d.q.length!==Q.length)return false;
+  Q.set(d.q);steps=d.steps|0;catches=d.catches|0;visits=d.visits|0;curve=Array.isArray(d.curve)?d.curve.slice(-100):[];return true;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(pack()))}catch(e){}}
+function load(){try{return unpack(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){return false}}
+
+// ---------- loop ----------
+let running=!calm,fast=false,last=0,lag=0,lastUi=0,lastSave=0;
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(100,now-last);last=now;
+  if(pointer.on&&now>pointer.until)pointer.on=false;
+  if(running){
+    lag+=dt;let n=0;
+    while(lag>=16.67&&n<4){for(let i=0;i<(fast?8:1);i++){step();trail.push([agent.x,agent.y])}lag-=16.67;n++}
+    if(n===4)lag=0;
+    while(trail.length>140)trail.shift();
+  }
+  drawWorld();
+  if(now-lastUi>160){updateUi();lastUi=now}
+  if(running&&now-lastSave>2500){save();lastSave=now}
+}
+function aim(e){const r=world.getBoundingClientRect();pointer.x=Math.min(W-6,Math.max(6,e.clientX-r.left));pointer.y=Math.min(Hh-6,Math.max(6,e.clientY-r.top));pointer.on=true;pointer.until=performance.now()+(e.pointerType==='mouse'?4000:1500)}
+world.addEventListener('pointerdown',aim);world.addEventListener('pointermove',aim);
+world.addEventListener('pointerleave',()=>{pointer.until=Math.min(pointer.until,performance.now()+600)});
+$('fast').addEventListener('click',()=>{fast=!fast;$('fast').setAttribute('aria-pressed',fast)});
+$('pause').addEventListener('click',()=>{running=!running;$('pause').textContent=running?'Pause':'Resume'});
+$('reset').addEventListener('click',()=>{Q.fill(0);steps=0;catches=0;curve=[];acc=0;accN=0;save();updateUi()});
+addEventListener('pagehide',save);
+
+function start(){
+  load();
+  visits++;
+  readInk();fit(world);W=world.clientWidth||W;Hh=world.clientHeight||Hh;
+  agent.x=W/2;agent.y=Hh/2;respawn();st=observe();
+  if(calm)$('pause').textContent='Start';
+  updateUi();save();requestAnimationFrame(t=>{last=t;frame(t)});
+}
+start();
+</script>
+</body>
+</html>

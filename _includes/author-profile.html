@@ -4,10 +4,12 @@
   {% assign author = site.data.authors[page.author] %}{% else %}{% assign author = site.author %}
 {% endif %}
 
-<div itemscope itemtype="http://schema.org/Person">
+<div itemscope itemtype="http://schema.org/Person"{% if page.live_portrait %} class="lp-profile"{% endif %}>
 
   <div class="author__avatar">
-    {% if author.avatar contains "://" %}
+    {% if page.live_portrait %}
+      {% include live-portrait.html %}
+    {% elsif author.avatar contains "://" %}
     	<img src="{{ author.avatar }}" alt="{{ author.name }}">
     {% else %}
     	<img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{{ author.name }}">
@@ -155,4 +157,7 @@
       {% endif %}      
     </ul>
   </div>
+  {% if page.live_portrait %}
+  <p class="lp-caption" hidden><span class="lp-status"></span> <button type="button" class="lp-replay" hidden>Replay</button></p>
+  {% endif %}
 </div>

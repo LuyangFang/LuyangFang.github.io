@@ -199,6 +199,11 @@ kramdown:
 
 # These settings control how pages and collections are included in the site
 defaults:
+  # playground demo pages: easter eggs, kept out of the sitemap (they also carry noindex)
+  - scope:
+      path: "playground"
+    values:
+      sitemap: false
   # _posts
   - scope:
       path: ""

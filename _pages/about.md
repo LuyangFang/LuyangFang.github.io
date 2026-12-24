@@ -2,6 +2,7 @@
 permalink: /
 title: ""
 author_profile: true
+live_portrait: true
 redirect_from: 
   - /about/
   - /about.html
@@ -9,9 +10,11 @@ redirect_from:
 
 <div class="home">
 
+<div class="home-head">
 <h2 class="home-h2">About Me</h2>
+</div>
 
-<p class="home-lead">I am a Postdoctoral Associate in the Department of Biostatistics at the Yale School of Public Health, working with Professor <a href="https://ysph.yale.edu/profile/yize-zhao/">Yize Zhao</a>. I develop statistically grounded, uncertainty-aware methods that make modern AI, especially large language models (LLMs), efficient and trustworthy in high-stakes domains such as biomedicine, health, and education. At Yale, I am extending this work to electronic health records (EHR) data.</p>
+<p class="home-lead">I am a Postdoctoral Associate in the Department of Biostatistics at the Yale School of Public Health, working with Professor <a href="https://ysph.yale.edu/profile/yize-zhao/">Yize Zhao</a>. <span class="bio-t">I develop statistically grounded, uncertainty-aware methods that make modern AI, especially large language models (LLMs), efficient and trustworthy in high-stakes domains such as biomedicine, health, and education. At Yale, I am extending this work to electronic health records (EHR) data.</span></p>
 
 <div class="home-tags">
   <span>Knowledge distillation</span>
@@ -119,4 +122,11 @@ redirect_from:
   <div><i class="fa-solid fa-location-dot" aria-hidden="true"></i>300 George St, Department of Biostatistics, New Haven, CT 06510</div>
 </div>
 
+<div class="pet-yard">
+<p class="home-more home-play"><a href="/playground/">Playground →</a> small statistical toys that run in your browser.</p>
 </div>
+
+</div>
+
+<script src="{{ '/assets/js/bio-temperature.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/home-pet.js' | relative_url }}" defer></script>

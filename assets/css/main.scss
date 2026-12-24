@@ -246,6 +246,17 @@
 }
 .sw-meta { font-size: 0.82em; color: #5d6b7e; a { text-decoration: none; } .pub-links a { text-decoration: none; } }
 
+/* Playground page: cards that are links */
+a.pg-item {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+a.pg-item:hover { box-shadow: 0 4px 14px rgba(26, 45, 78, 0.1); transform: translateY(-1px); }
+.pg-note { margin-top: 1rem; color: #5d6b7e; font-size: 0.85em; }
+.home .home-play { margin-top: 2rem; font-weight: 400; color: #5d6b7e; }
+
 /* Teaching page */
 .tc-sub { margin: -0.3rem 0 0.9rem; color: #5d6b7e; font-size: 0.85em; }
 .tc-sub i { margin-right: 0.45em; color: #5274ad; }
@@ -333,4 +344,470 @@
     margin-right: 0;
     padding-left: 0;
   }
+}
+
+/* Homepage live portrait: markup in _includes/live-portrait.html, script in assets/js/live-portrait.js */
+.lp-profile {
+  .author__avatar { width: auto; }
+
+  @include breakpoint($large) {
+    display: flex;
+    flex-direction: column;
+    .author__avatar { order: 1; }
+    .lp-caption { order: 2; }
+    .author__content { order: 3; }
+    .author__urls-wrapper { order: 4; }
+  }
+}
+
+.live-portrait {
+  position: relative;
+  width: 96px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #e3e8f0;
+
+  @include breakpoint($medium) { width: 120px; }
+  @include breakpoint($large) { width: 100%; max-width: 175px; }
+
+  > * { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  canvas, .lp-veil, .lp-grain, .lp-bar { display: none; }
+  .lp-still, .lp-bloom { transform: scale(var(--lp-push, 1)); transform-origin: 50% 40%; transition: transform 0.4s linear; }
+  .lp-bloom { filter: blur(5px) brightness(1.15); mix-blend-mode: screen; opacity: 0.3; }
+  .lp-veil { background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(20, 28, 40, 0.35) 100%); }
+  .lp-grain { opacity: 0.35; background-size: 120px 120px; }
+  .lp-bar { top: auto; bottom: 0; height: 2px; width: calc(var(--lp-p, 0) * 100%); background: #5274ad; }
+  .lp-bloom, .lp-veil, .lp-grain, .lp-bar { transition: opacity 1.6s ease; }
+
+  &.is-live {
+    canvas, .lp-veil, .lp-grain, .lp-bar { display: block; }
+  }
+  &.is-done {
+    .lp-bloom, .lp-veil, .lp-grain, .lp-bar { opacity: 0; }
+  }
+}
+
+.author__avatar .live-portrait img {
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+/* The fixed sidebar sits 2em below the top (.sticky), so its last 2em fell outside the window.
+   The portrait makes the homepage sidebar taller: keep it inside the window so it can scroll,
+   and in short windows put the caption after the links. */
+@media screen and (min-width: $sidebar-screen-min-width) {
+  .sidebar.sticky:has(.lp-profile) { height: calc(100vh - 2em); }
+}
+@media screen and (min-width: $large) and (max-height: 680px) {
+  .lp-profile .lp-caption { order: 5; margin-top: 1rem; }
+}
+
+/* With JavaScript the photo waits hidden while the network learns it, then fades in over the network's picture.
+   If the script never runs, it appears after 10 s. */
+.lp-js .live-portrait img { opacity: 0; transition: opacity 0.4s ease; animation: lp-reveal 0.6s ease 10s forwards; }
+.lp-js .live-portrait.is-done img { opacity: 1; transition: opacity 1.6s ease; }
+@keyframes lp-reveal { to { opacity: 1; } }
+
+.lp-caption {
+  margin: 0.6rem 0 0;
+  color: #5d6b7e;
+  font-size: 0.68em;
+  line-height: 1.45;
+
+  @include breakpoint($large) { max-width: 175px; margin: 0.55rem 0 0.3rem; }
+}
+.lp-replay {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #5274ad;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* Homepage easter eggs. Both stay still until a visitor touches them.
+   The floating thermometer beside "About Me" (assets/js/bio-temperature.js) lets a 4-gram model resample part of the bio. */
+.home {
+  .home-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 2.2rem 0 0.9rem;
+    .home-h2 { margin: 0; }
+  }
+  > .home-head:first-child { margin-top: 0.4rem; }
+  /* Turned-up words tilt and grow a little. Clip them sideways (a phone must not scroll sideways),
+     but 12px outside the text, so a word at the edge of a line is not cut. */
+  .home-lead.is-hot { overflow-x: clip; margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
+  .bio-t .w { display: inline-block; padding: 0 0.1em; margin: 0 -0.05em; border-radius: 2px; }
+}
+
+/* The thermometer: a small glass pill that hovers above the page, with its shadow on the "ground" below.
+   Its mercury rises and warms from blue to red with T; from 1.2 it steams, near 2 it shakes. */
+.bio-knob-wrap {
+  position: relative;
+  flex: none;
+  font-size: 0.75em;
+  line-height: 1;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 16%;
+    right: 16%;
+    bottom: -10px;
+    height: 7px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(36, 54, 81, 0.24), rgba(36, 54, 81, 0));
+    animation: bk-shade 4.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+.bio-knob {
+  --glow: 79, 142, 247;   /* the mercury's colour as r, g, b, set by the script */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.28em 0.9em 0.28em 0.6em;
+  border: 1px solid rgba(206, 216, 230, 0.95);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(240, 244, 250, 0.93));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  /* rgba(var(...)) and min() are written as plain strings: GitHub Pages still compiles with the old Ruby Sass,
+     which would try to evaluate them itself */
+  box-shadow: 0 12px 22px -12px #{"rgba(var(--glow), 0.8)"}, 0 3px 8px -3px rgba(36, 54, 81, 0.2), inset 0 1px 0 #fff;
+  color: #44546a;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  animation: bk-float 4.5s ease-in-out infinite;
+  transition: box-shadow 0.35s ease, scale 0.15s ease;
+
+  &:hover { box-shadow: 0 16px 26px -12px #{"rgba(var(--glow), 0.9)"}, 0 5px 12px -4px rgba(36, 54, 81, 0.24), inset 0 1px 0 #fff; }
+  &:active { scale: 0.94; }
+  &:focus-visible { outline: 2px solid #5274ad; outline-offset: 2px; }
+  &.is-boing { animation: bk-float 4.5s ease-in-out infinite, bk-boing 0.5s ease-out; }
+
+  .bk-thermo { display: block; width: 14px; height: 26px; overflow: visible; transform-origin: 50% 85%; }
+  .bk-glass { fill: #fff; stroke: #a9b5c6; stroke-width: 1.1; }
+  .bk-merc { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.35s ease; }
+  .bk-bulb { transition: fill 0.35s ease; }
+  .bk-tick { stroke: #c3ccd8; stroke-width: 1; stroke-linecap: round; }
+  .bk-t { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bk-t i { font-family: Georgia, "Times New Roman", serif; font-size: 1.25em; }
+  .bk-w { margin-left: 0.45em; opacity: 0.75; }
+  &.is-melting .bk-thermo { animation: bk-shake 2.2s ease-in-out infinite; }
+}
+.bk-heat {
+  position: absolute;
+  left: 0.6em;
+  top: -11px;
+  width: 14px;
+  height: 12px;
+  pointer-events: none;
+
+  i { position: absolute; bottom: 0; width: 2px; height: 7px; border-radius: 2px; background: #{"rgba(var(--glow), 0.85)"}; opacity: 0; }
+  i:nth-child(1) { left: 2px; }
+  i:nth-child(2) { left: 6px; }
+  i:nth-child(3) { left: 10px; }
+  .is-steamy & i { animation: bk-steam 1.4s ease-out infinite; }
+  .is-steamy & i:nth-child(2) { animation-delay: 0.45s; }
+  .is-steamy & i:nth-child(3) { animation-delay: 0.9s; }
+}
+/* On a desktop, a short note floats in under the thermometer on hover; it goes once the text has been turned up. */
+@media (hover: hover) {
+  .bio-knob[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    right: -4px;
+    top: calc(100% + 14px);
+    z-index: 5;
+    width: 17em;
+    padding: 0.65em 0.8em;
+    border-radius: 8px;
+    background: rgba(36, 54, 81, 0.95);
+    box-shadow: 0 10px 22px -10px rgba(36, 54, 81, 0.6);
+    color: #fff;
+    font-size: 1.05em;
+    line-height: 1.45;
+    text-align: left;
+    white-space: normal;
+    opacity: 0;
+    translate: 0 -4px;
+    pointer-events: none;
+    transition: opacity 0.2s ease, translate 0.2s ease;
+  }
+  .bio-knob[data-tip]:hover::after { opacity: 1; translate: 0 0; transition-delay: 0.3s; }
+  .bio-knob.is-hot[data-tip]::after { display: none; }
+}
+@keyframes bk-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+@keyframes bk-shade { 0%, 100% { scale: 1; opacity: 1; } 50% { scale: 0.8; opacity: 0.6; } }
+@keyframes bk-boing { 0% { scale: 1; } 30% { scale: 1.16; } 60% { scale: 0.95; } 100% { scale: 1; } }
+@keyframes bk-shake { 0%, 82%, 100% { rotate: 0deg; } 85% { rotate: -10deg; } 88% { rotate: 9deg; } 91% { rotate: -7deg; } 94% { rotate: 4deg; } }
+@keyframes bk-steam { 0% { translate: 0 3px; scale: 1 0.6; opacity: 0; } 35% { opacity: 0.9; } 100% { translate: 0 -10px; scale: 1 1.1; opacity: 0; } }
+
+/* The creature (assets/js/home-pet.js). It sleeps on a cushion at the bottom of the homepage and stays still
+   until tapped. Awake, it floats above the page and roams the whole window. */
+.pet-yard {
+  position: relative;
+  &.is-ready { min-height: 136px; }
+  &.is-out .pet-z { display: none; }
+}
+.pet-bed {
+  position: absolute;
+  width: 46px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #d6dee9, rgba(214, 222, 233, 0));
+  pointer-events: none;
+}
+.pet-z {
+  position: absolute;
+  color: #9aa8bb;
+  font: italic 0.8rem/1 Georgia, "Times New Roman", serif;
+  pointer-events: none;
+}
+.pet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  pointer-events: none;   /* only the creature's own shapes take clicks, so it never covers a link */
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.3s ease;
+
+  svg { display: block; width: 48px; height: 48px; overflow: visible; transform-origin: 50% 50%; }
+  svg * { pointer-events: none; }
+  .pet-body { fill: #278a86; }
+  .pet-body, .pet-eye { pointer-events: visiblePainted; }
+  .pet-eye { fill: #fff; }
+  .pet-pupil { fill: #1d2733; }
+  .pet-lid { fill: none; stroke: #0f4744; stroke-width: 1.1; stroke-linecap: round; }
+  .pet-joy { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  &:focus-visible { outline: 2px solid #5274ad; outline-offset: -4px; }
+  &:not(.is-free) { pointer-events: auto; }   /* asleep, the whole button is a tap target */
+  &.is-free { position: fixed; z-index: 40; filter: drop-shadow(0 7px 6px rgba(36, 54, 81, 0.28)); }
+  &.is-fading { opacity: 0; }
+  &.is-hop svg { animation: pet-hop 0.55s ease-out; }
+}
+.pet-heart {
+  position: fixed;
+  z-index: 41;
+  margin: -0.5em 0 0 -0.5em;
+  font-size: 18px;
+  line-height: 1;
+  pointer-events: none;
+  text-shadow: 0 2px 4px rgba(36, 54, 81, 0.18);
+  animation: pet-heart 1s ease-out forwards;
+}
+.pet-ring {
+  position: fixed;
+  z-index: 41;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border: 2px solid rgba(39, 138, 134, 0.7);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: pet-ring 0.7s ease-out forwards;
+}
+.pet-chip {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 42;
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  max-width: calc(100vw - 24px);
+  padding: 0.4em 0.45em 0.4em 0.9em;
+  border: 1px solid rgba(206, 216, 230, 0.95);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(10px) saturate(1.3);
+  backdrop-filter: blur(10px) saturate(1.3);
+  box-shadow: 0 16px 30px -14px rgba(36, 54, 81, 0.5), 0 3px 8px -3px rgba(36, 54, 81, 0.16);
+  color: #44546a;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  translate: -50% 0;
+  animation: pet-chip-in 0.35s ease-out;
+
+  &[hidden] { display: none; }
+  .pet-chip-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #278a86; }
+  .pet-chip-text { overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .pet-chip-bed {
+    flex: none;
+    padding: 0.4em 0.9em;
+    border: 0;
+    border-radius: 999px;
+    background: #278a86;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    &:hover { background: #1f716e; }
+    &:focus-visible { outline: 2px solid #5274ad; outline-offset: 2px; }
+  }
+}
+@keyframes pet-hop { 0% { scale: 1; } 30% { scale: 1.4; } 60% { scale: 0.9; } 100% { scale: 1; } }
+@keyframes pet-heart {
+  0% { transform: translate(0, 0) scale(0.3); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1.05); opacity: 0; }
+}
+@keyframes pet-ring { from { scale: 0.2; opacity: 1; } to { scale: 1.3; opacity: 0; } }
+@keyframes pet-chip-in { from { opacity: 0; translate: -50% 10px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-knob, .bio-knob-wrap::after, .bio-knob .bk-thermo, .pet svg, .pet-chip { animation: none !important; }
+  .bio-knob .bk-merc { transition: none; }
+  .is-steamy .bk-heat i { animation: none; opacity: 0.6; }
+}
+
+/* Paper cards in "Selected Publications" (markup in _pages/publications.md, script in assets/js/paper-cards.js).
+   One key figure per paper, a one-line summary, and a Cite button that copies BibTeX. */
+.paper-cards {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0 0.5rem;
+  @include breakpoint($medium) { grid-template-columns: 1fr 1fr; }
+}
+.paper-card {
+  --pc: #5274ad;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e3e8f0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(36, 54, 81, 0.05);
+  transition: box-shadow 0.2s ease, translate 0.2s ease;
+  &:hover { box-shadow: 0 10px 24px -14px rgba(36, 54, 81, 0.35); translate: 0 -2px; }
+  &.pc-teal { --pc: #278a86; }
+  &.pc-plum { --pc: #7d5a96; }
+}
+.pc-fig {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 168px;
+  margin: 0;
+  padding: 12px 14px;
+  @include breakpoint($medium) { height: 200px; }
+  border: 0;
+  border-bottom: 1px solid #eef1f6;
+  background: #fff;
+  cursor: zoom-in;
+  img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  &:focus-visible { outline: 2px solid var(--pc); outline-offset: -3px; }
+}
+.pc-fig-type {
+  flex-direction: column;
+  gap: 0.35rem;
+  cursor: default;
+  background:
+    radial-gradient(circle, rgba(125, 90, 150, 0.16) 1.2px, transparent 1.6px) 0 0 / 14px 14px,
+    linear-gradient(160deg, #f6f1fa, #fbf9fd);
+  color: var(--pc);
+  text-align: center;
+  b { font-size: 1.35em; letter-spacing: 0.02em; }
+  span { font-size: 0.72em; opacity: 0.85; }
+}
+.pc-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem 0.9rem;
+}
+.paper-cards .paper-card {   /* two classes, to beat the theme's .archive / .page__content rules for p and a */
+  .pc-venue { margin: 0; color: var(--pc); font-size: 0.68em; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+  .pc-title { margin: 0; font-size: 0.95em; line-height: 1.35; a { color: #243651; text-decoration: none; } a:hover { color: var(--pc); } }
+  .pc-authors { margin: 0; color: #5d6b7e; font-size: 0.74em; line-height: 1.45; }
+  .pc-gist { margin: 0.1rem 0 0; color: #33404f; font-size: 0.8em; line-height: 1.55; }
+  .pc-links { display: block; margin: auto 0 0; padding-top: 0.4rem; }
+  .pc-bib { margin: 0.4rem 0 0; padding: 0.6rem 0.7rem; border-radius: 6px; background: #f6f8fb; color: #33404f; font-size: 0.62em; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+}
+.pc-cite {
+  display: inline-block;
+  margin: 0.15em 0.3em 0.15em 0;
+  padding: 0.05em 0.55em;
+  border: 1px solid #5274ad;
+  border-radius: 4px;
+  background: #5274ad;
+  color: #fff;
+  font: inherit;
+  font-size: 0.72em;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: 0.1em;
+  cursor: pointer;
+  &:hover { background: #3f5f97; border-color: #3f5f97; }
+  &:focus-visible { outline: 2px solid #5274ad; outline-offset: 2px; }
+}
+.pc-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 4vw;
+  background: rgba(20, 28, 40, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  cursor: zoom-out;
+  transition: opacity 0.2s ease;
+  &.is-open { opacity: 1; }
+  figure { max-width: #{"min(1100px, 100%)"}; margin: 0; padding: 14px; border-radius: 12px; background: #fff; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5); translate: 0 8px; transition: translate 0.2s ease; }
+  &.is-open figure { translate: 0 0; }
+  img { display: block; max-width: 100%; max-height: 72vh; margin: 0 auto; }
+  figcaption { margin-top: 0.6rem; color: #5d6b7e; font-size: 0.8rem; line-height: 1.45; }
+  .pc-zoom-x { position: absolute; top: 12px; right: 14px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.9); color: #243651; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+}
+
+/* 404: Missing Not At Random (assets/js/not-found.js) */
+.nf {
+  .nf-lead { font-size: 1.02em; line-height: 1.7; }
+  .nf-path { word-break: break-all; }
+  .nf-h { margin: 1.6rem 0 0.4rem; color: #5d6b7e; font-size: 0.75em; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; i { text-transform: none; } }
+  .nf-imps { margin: 0 0 1rem; }
+  .nf-imps.is-weighted { margin-left: 0; padding: 0; list-style: none; }
+  .nf-imps.is-weighted li {
+    display: grid;
+    grid-template-columns: 6.5rem 2.6rem 1fr;
+    align-items: center;
+    gap: 0.1rem 0.8rem;
+    margin: 0;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #e3e8f0;
+  }
+  .nf-bar { height: 6px; overflow: hidden; border-radius: 3px; background: #e3e8f0; }
+  .nf-bar span { display: block; height: 100%; border-radius: 3px; background: #5274ad; }
+  .nf-w { color: #5d6b7e; font-size: 0.9em; font-variant-numeric: tabular-nums; }
+  .nf-imps a { font-weight: 600; }
+  .nf-imps code { grid-column: 3; padding: 0; background: none; color: #8a97a8; font-size: 0.75em; }
+  .nf-note, .nf-more { color: #5d6b7e; font-size: 0.85em; }
 }
