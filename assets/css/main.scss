@@ -472,6 +472,20 @@ a.pg-item:hover { box-shadow: 0 4px 14px rgba(26, 45, 78, 0.1); transform: trans
 }
 @keyframes lp-pop { from { opacity: 0; scale: 0.5; } }
 
+/* Growing ("Grow", live-portrait.js): the cells' own picture, one square per cell, over a dark dish. Drag to wound it. */
+.live-portrait {
+  &.is-live > .lp-grow, > .lp-grow { display: none; }
+  &.is-grow {
+    cursor: crosshair;
+    touch-action: none;
+    > .lp-grow { display: block; image-rendering: pixelated; background: #161b24; animation: lp-fade 0.4s ease-out; }
+    > .lp-student, .lp-tag { display: none; }
+  }
+}
+@keyframes lp-fade { from { opacity: 0; } }
+/* on a phone or tablet the portrait is small: let it grow while the cells are out, so a finger can wound it */
+@media (max-width: 1199px) { .live-portrait.is-grow { width: 150px; } }   /* $large is 1200px here */
+
 /* Homepage easter eggs. Both stay still until a visitor touches them.
    The floating thermometer beside "About Me" (assets/js/bio-temperature.js) sets a sampling temperature for the page:
    a 4-gram model rewrites its prose, and the rest of the page heats up with it. */

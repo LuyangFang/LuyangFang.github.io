@@ -11,6 +11,11 @@
  * and the student learns it in a corner inset, from the teacher alone and never from the photo.
  * When it is done the photo returns, and the student stays in its corner.
  *
+ * "Grow" hands the portrait to a neural cellular automaton trained offline on the photo
+ * (portrait-cells-worker.js, weights in assets/data/portrait-cells.json): 2,000 cells that all run
+ * one small rule and see only their neighbours grow the picture from a single cell. Drag across it
+ * to wound it, and the cells grow the missing part back. "Photo" brings the photo back.
+ *
  * Markup: _includes/live-portrait.html, turned on by `live_portrait: true` in a page's
  * front matter. Styles: "Homepage live portrait" in assets/css/main.scss.
  * Photo: images/portrait.jpg, already cropped to 4:5.
@@ -67,15 +72,19 @@
     caption.title = detail || '';
     replay.hidden = !done;
     if (distillBtn) distillBtn.hidden = !done || !taught;
+    if (growBtn) { growBtn.hidden = !done || !taught; regrowBtn.hidden = photoBtn.hidden = true; }
     caption.hidden = false;
   }
 
   var target, worker, job = 0, t0 = 0, latest = null, queued = false;
   var sg = still.getContext('2d'), frame = sg.createImageData(NX, NY), bg = bloom.getContext('2d');
   var taught = false, distillBtn = null, student = null, stg = null, sframe = null, t1 = 0, slatest = null, squeued = false;
+  var growBtn = null, regrowBtn = null, photoBtn = null, grower = null, gcan = null, gctx = null, glatest = null, gqueued = false, growing = false;
+  var CELL_PARAMS = 8320;                                       // the rule every cell runs, as in portrait-cells.json
 
   function start() {
     job++; latest = null;
+    stopGrowing();
     box.classList.add('is-live');
     box.classList.remove('is-done', 'is-distill');
     box.style.setProperty('--lp-p', '0');
@@ -142,6 +151,56 @@
     }
   }
 
+  // growing: a cellular automaton grows the portrait from one cell, and heals where it is wounded
+  function sayGrow(text) {
+    status.textContent = text;
+    caption.title = 'A neural cellular automaton trained on this photo. Every cell runs the same ' + fmt(CELL_PARAMS) + '-weight rule, sees only its eight neighbours, and grows back what is lost.';
+    replay.hidden = distillBtn.hidden = growBtn.hidden = true;
+    regrowBtn.hidden = photoBtn.hidden = false;
+  }
+  function grow() {
+    if (!taught) return;
+    job++;                                     // any distillation in flight stops drawing
+    growing = true;
+    box.classList.remove('is-done', 'is-distill');
+    box.classList.add('is-grow');
+    sayGrow('Growing from one cell: each of these 2,000 cells runs the same ' + fmt(CELL_PARAMS) + '-weight rule and sees only its eight neighbours. Drag across it to wound it; it heals.');
+    if (!grower) {
+      var src = box.getAttribute('data-worker');
+      grower = new Worker(src.replace('live-portrait-worker.js', 'portrait-cells-worker.js'));
+      grower.onmessage = function (e) {
+        if (e.data.error) { stopGrowing(); box.classList.add('is-done'); return; }
+        glatest = e.data;
+        if (!gqueued) { gqueued = true; requestAnimationFrame(gdraw); }
+      };
+      grower.onerror = function () { stopGrowing(); box.classList.add('is-done'); };
+      grower.postMessage({ cmd: 'init', url: src.replace('js/live-portrait-worker.js', 'data/portrait-cells.json') });
+    } else grower.postMessage({ cmd: 'seed' });
+  }
+  function gdraw() {
+    gqueued = false;
+    var m = glatest;
+    if (!m || !growing) return;
+    if (gcan.width !== m.w) { gcan.width = m.w; gcan.height = m.h; }
+    gctx.putImageData(new ImageData(m.frame, m.w, m.h), 0, 0);
+  }
+  function stopGrowing() {
+    if (!growing) return;
+    growing = false;
+    box.classList.remove('is-grow');
+    if (grower) grower.postMessage({ cmd: 'stop' });
+  }
+  function backToPhoto() {
+    stopGrowing();
+    box.classList.add('is-done');
+    say('Your browser just trained a ' + fmt(PARAMS) + '-parameter neural network on this photo.', true);
+  }
+  function wound(e) {                          // a drag across the cells wipes them out under the pointer
+    var r = box.getBoundingClientRect(), W = gcan.width, H = gcan.height;
+    grower.postMessage({ cmd: 'erase', x: (e.clientX - r.left) / r.width * W - 0.5, y: (e.clientY - r.top) / r.height * H - 0.5,
+      r: e.pointerType === 'touch' ? 5 : 3.5 });
+  }
+
   function prepare() {
     img.style.animation = 'none';       // the photo stays hidden until the network has had its turn
     target = colours(img, NX, NY);
@@ -177,6 +236,41 @@
       distillBtn.hidden = true;
       replay.parentNode.insertBefore(distillBtn, replay.nextSibling);
       distillBtn.addEventListener('click', distill);
+
+      var mk = function (label, cls, fn) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = cls; b.textContent = label; b.hidden = true;
+        b.addEventListener('click', fn);
+        return b;
+      };
+      growBtn = mk('Grow', 'lp-replay lp-distill', grow);
+      regrowBtn = mk('Regrow', 'lp-replay', function () { if (grower) grower.postMessage({ cmd: 'seed' }); });
+      photoBtn = mk('Photo', 'lp-replay lp-distill', backToPhoto);
+      distillBtn.parentNode.insertBefore(growBtn, distillBtn.nextSibling);
+      growBtn.parentNode.insertBefore(regrowBtn, growBtn.nextSibling);
+      regrowBtn.parentNode.insertBefore(photoBtn, regrowBtn.nextSibling);
+
+      gcan = document.createElement('canvas');
+      gcan.className = 'lp-grow';
+      gcan.width = 40; gcan.height = 50;
+      gcan.setAttribute('aria-hidden', 'true');
+      box.appendChild(gcan);
+      gctx = gcan.getContext('2d');
+      var down = false;
+      box.addEventListener('pointerdown', function (e) {
+        if (!growing || e.button) return;
+        down = true;
+        try { box.setPointerCapture(e.pointerId); } catch (err) {}
+        wound(e);
+        e.preventDefault();
+      });
+      box.addEventListener('pointermove', function (e) { if (growing && down) wound(e); });
+      var up = function () { down = false; };
+      box.addEventListener('pointerup', up);
+      box.addEventListener('pointercancel', up);
+      document.addEventListener('visibilitychange', function () {
+        if (grower && growing) grower.postMessage({ cmd: document.visibilityState === 'hidden' ? 'stop' : 'resume' });
+      });
     }
 
     worker = new Worker(box.getAttribute('data-worker'));
