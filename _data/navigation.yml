@@ -1,0 +1,17 @@
+# Links in the site header, in this order.
+
+main:
+  - title: "Publications"
+    url: /publication/
+
+  - title: "Software"
+    url: /software/
+
+  - title: "Teaching"
+    url: /teaching/
+
+  - title: "Activities"
+    url: /activities/
+
+  - title: "Contact"
+    url: /contact/

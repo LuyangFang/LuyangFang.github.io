@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>This page is a randomized trial · Luyang Fang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{ /* the same quiet academic site as the homepage: one 640px left-aligned column, serif text, thin sans headings, hairlines. Each page has one live element; its two colours are the teal and amber of the homepage portrait */
+  --bg:#f6f6f4;--ink:#161a1d;--muted:#5e666c;--line:#d9dcda;--accent:#1f6f78;--amber:#a9661c;
+  --sans:"Jost","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Newsreader","Songti SC","Noto Serif CJK SC",Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0e11;--ink:#e9e4da;--muted:#9aa2a6;--line:#252b30;--accent:#7fc4c9;--amber:#e8a04c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0e11;--ink:#e9e4da;--muted:#9aa2a6;--line:#252b30;--accent:#7fc4c9;--amber:#e8a04c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.62 var(--serif);-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:28px 20px 72px}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top a{color:inherit;text-decoration:none}.top nav a:hover,.top a.name:hover{color:var(--ink)}a.btn{display:inline-block;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.top .name{font:300 21px/1.2 var(--sans);letter-spacing:.05em}
+.top nav{display:flex;gap:16px;font:400 14px/1.4 var(--sans);color:var(--muted)}
+.tag{display:inline-block;font:400 11px/1 var(--sans);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 8px;white-space:nowrap}
+h1{font:300 clamp(28px,8vw,36px)/1.16 var(--sans);letter-spacing:.03em;margin-top:34px;text-wrap:balance}
+.lede{margin-top:12px;max-width:34em}
+.sec{margin-top:44px}
+.sec>h2{font:500 15px/1.3 var(--sans);letter-spacing:.04em;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sans{font:400 13.5px/1.55 var(--sans);color:var(--muted)}
+.fig{margin-top:22px}
+.fig canvas{display:block;width:100%}
+.figcap{margin-top:10px;font:400 13px/1.55 var(--sans);color:var(--muted)}
+.figcap b{font-weight:500;color:var(--ink)}
+.key{display:inline-block;width:.7em;height:.7em;margin-right:.35em;background:var(--accent)}
+.key.amber{background:var(--amber)}.key.open{background:none;box-shadow:inset 0 0 0 1px var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.btn{appearance:none;font:400 14px/1 var(--sans);color:var(--ink);background:none;border:1px solid var(--muted);border-radius:6px;padding:10px 14px;cursor:pointer}
+.btn:hover,.btn[aria-pressed="true"]{border-color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.4;cursor:default}
+.text{appearance:none;background:none;border:0;padding:0;font:inherit;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:32px;margin:0;background:transparent;cursor:pointer}
+.range::-webkit-slider-runnable-track{height:1px;background:var(--muted)}
+.range::-moz-range-track{height:1px;background:var(--muted)}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--accent);border:0}
+.range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);border:0}
+.notes{margin-top:56px;font:400 14px/1.7 var(--sans);color:var(--muted)}
+.notes summary{display:inline-block;cursor:pointer;list-style:none;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.notes summary::-webkit-details-marker{display:none}
+.notes summary::after{content:" +"}
+.notes[open] summary::after{content:" \2212"}
+.notes p,.notes ul{margin-top:10px}
+.notes ul{padding-left:1.15em;display:flex;flex-direction:column;gap:6px}
+.pitch{min-height:2.4em}
+.links{margin-top:18px}
+.alloc{margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+.alloc .sans{margin-top:8px;min-height:1.55em}
+.prereg{margin-top:4px}
+.prereg div{display:grid;grid-template-columns:8.2em 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font:400 15px/1.5 var(--sans)}
+.prereg dt{color:var(--muted)}
+@media (max-width:440px){.prereg div{grid-template-columns:1fr;gap:1px}}
+</style>
+<header class="top">
+  <a class="name" href="/">Luyang Fang</a>
+  <nav aria-label="Site"><a href="/">Home</a><a href="/playground/">Playground</a></nav>
+</header>
+
+<h1 class="pitch" id="pitch"></h1>
+<div class="row links">
+  <a class="btn" id="pubs" href="/publication/">Publications</a>
+</div>
+
+<section class="alloc" aria-label="Your allocation">
+  <p>You were randomized to <span class="key" id="armKey"></span><span id="armName"></span>. <span id="outcome"></span> <button class="text" id="unblind" type="button">Unblind me</button></p>
+  <p class="sans" id="peekNote"></p>
+</section>
+
+<section class="sec">
+  <h2>Pre-registration</h2>
+  <dl class="prereg">
+    <div><dt>Hypothesis</dt><dd>A one-line pitch (arm B) sends more visitors to Publications than a job title (arm A).</dd></div>
+    <div><dt>Primary outcome</dt><dd>Whether the visitor opens Publications during the visit.</dd></div>
+    <div><dt>Allocation</dt><dd>1:1 simple randomization, by browser.</dd></div>
+    <div><dt>Analysis</dt><dd>An always-valid 95% confidence sequence for <i>p</i><sub>B</sub> − <i>p</i><sub>A</sub> (mixture SPRT, τ = 0.05).</dd></div>
+    <div><dt>Stopping rule</dt><dd>When the sequence excludes zero, or at 4,000 visitors.</dd></div>
+  </dl>
+</section>
+
+<style>
+.verdict{margin-top:16px;min-height:3.3em}
+#chart{height:240px}
+.arms{width:100%;margin-top:22px;border-collapse:collapse;font:400 14.5px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.arms th,.arms td{padding:8px 0;text-align:right;font-weight:400;border-bottom:1px solid var(--line)}
+.arms thead th{font-weight:500;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.arms tr>:first-child{text-align:left}
+.arms tbody tr:last-child>*{border-bottom:1px solid var(--ink)}
+.naive{margin-top:14px;min-height:3.1em}
+.sim{margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
+.sim label{display:flex;justify-content:space-between;gap:12px;font:400 14px/1.4 var(--sans);color:var(--muted)}
+.sim label span:last-child{color:var(--ink);font-variant-numeric:tabular-nums}
+.sim .row{margin-top:14px}
+#batchOut{margin-top:12px}
+</style>
+<section class="sec" aria-label="Results, with simulated visitors">
+  <h2>Results, with simulated visitors</h2>
+  <p class="verdict" id="verdict" role="status"></p>
+  <figure class="fig">
+    <canvas id="chart" role="img" aria-label="Estimated treatment effect and its confidence sequence as simulated visitors arrive"></canvas>
+    <p class="figcap"><b>Sequential monitoring, with simulated visitors.</b> Estimated lift in click-through, <i>p</i><sub>B</sub> − <i>p</i><sub>A</sub> (dark line), with its always-valid 95% confidence sequence (<span class="key" style="opacity:.35"></span>shading) and the naive 95% interval recomputed at every visitor (<span class="key amber"></span>amber, dashed). Dotted line, true effect. Vertical line, stopping time.</p>
+  </figure>
+  <table class="arms">
+    <thead><tr><th scope="col">Arm</th><th scope="col">Visitors</th><th scope="col">Clicked</th><th scope="col">Rate</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="key"></span>A, job title</th><td id="nA"></td><td id="xA"></td><td id="rA"></td></tr>
+      <tr><th scope="row"><span class="key amber"></span>B, pitch</th><td id="nB"></td><td id="xB"></td><td id="rB"></td></tr>
+    </tbody>
+  </table>
+  <p class="naive sans" id="peek"></p>
+  <div class="sim">
+    <label for="delta"><span>True effect in the simulation</span><span id="deltaOut"></span></label>
+    <input class="range" type="range" id="delta" min="0" max="0.1" step="0.01" value="0.05">
+    <p class="sans">Arm A’s true click rate is fixed at 20%. Set the effect to zero for an A/A test and watch how easily the naive <i>P</i> value cries wolf.</p>
+    <div class="row">
+      <button class="btn" id="rerun" type="button">Run the trial again</button>
+      <button class="btn" id="batch" type="button">Repeat it 200 times</button>
+    </div>
+    <p class="sans" id="batchOut"></p>
+  </div>
+</section>
+
+<details class="notes">
+  <summary>How this works</summary>
+  <p>Your own allocation is real: you were randomized when you first opened this page, and the result is kept in this browser. The visitors under Results are simulated, because a static site cannot count real visitors; a real version would need a small server to record the visits and clicks in each arm.</p>
+  <ul>
+    <li>The analysis is a mixture sequential probability ratio test: Λ = √(<i>V</i>/(<i>V</i>+τ²)) · exp(τ²θ̂² / (2<i>V</i>(<i>V</i>+τ²))), and the always-valid <i>P</i> value is the running minimum of 1/Λ (Johari et al., KDD 2017; <i>Operations Research</i> 2022). <i>V</i> is a plug-in estimate, so the guarantee is asymptotic.</li>
+    <li>The dashed amber line is the ordinary analysis, rerun at every visitor. The always-valid test is more conservative and has less power; in exchange you can look at the results at any time without inflating the type I error.</li>
+  </ul>
+</details>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rng(seed){let s=seed>>>0;return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const INK={};                                    // the theme's colours, read again before each drawing
+function readInk(){const cs=getComputedStyle(document.documentElement);for(const k of ['bg','ink','muted','line','accent','amber','sans'])INK[k]=cs.getPropertyValue('--'+k).trim();return INK}
+const tint=(hex,a)=>{const n=parseInt(hex.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+function fit(cv){                                // size a canvas to its CSS box at the device pixel ratio, and clear it
+  const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(window.devicePixelRatio||1,3);
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);return{g,w,h};
+}
+function axes(g,o){                              // quiet figure axes: left and bottom spines, outward ticks, no gridlines
+  g.strokeStyle=INK.muted;g.fillStyle=INK.muted;g.lineWidth=.75;g.font='12px '+INK.sans;g.setLineDash([]);
+  g.beginPath();g.moveTo(o.x0,o.y0);g.lineTo(o.x0,o.y1);g.lineTo(o.x1,o.y1);g.stroke();
+  g.textAlign='center';g.textBaseline='top';
+  for(const[x,l]of o.xt){g.beginPath();g.moveTo(x,o.y1);g.lineTo(x,o.y1+4);g.stroke();g.fillText(l,x,o.y1+7)}
+  if(o.xlab)g.fillText(o.xlab,(o.x0+o.x1)/2,o.y1+25);
+  g.textAlign='right';g.textBaseline='middle';
+  for(const[y,l]of o.yt){g.beginPath();g.moveTo(o.x0,y);g.lineTo(o.x0-4,y);g.stroke();g.fillText(l,o.x0-7,y)}
+  if(o.ylab){g.save();g.translate(7,(o.y0+o.y1)/2);g.rotate(-Math.PI/2);g.textAlign='center';g.fillText(o.ylab,0,0);g.restore()}
+}
+function onTheme(fn){matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',fn);new MutationObserver(fn).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fn)}
+function erfc(x){const t=1/(1+.3275911*x);return(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x)}
+const pp=v=>(v>=0?'+':'−')+Math.abs(v*100).toFixed(1);
+
+// ---------- your own allocation: real randomization, kept in this browser ----------
+const KEY='rct-demo-v1';
+const PITCH={A:'Postdoctoral Associate in Biostatistics at Yale.',B:'I make modern AI efficient and trustworthy in high-stakes domains such as biomedicine and health.'};
+let me={arm:null,clicked:false},peeking=false;
+function saveMe(){try{localStorage.setItem(KEY,JSON.stringify(me))}catch(e){}}
+function loadMe(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&(d.arm==='A'||d.arm==='B'))me={arm:d.arm,clicked:!!d.clicked}}catch(e){}}
+function showMe(){
+  const other=me.arm==='A'?'B':'A';
+  $('pitch').textContent=PITCH[peeking?other:me.arm];
+  $('armKey').className='key'+(me.arm==='A'?'':' amber');
+  $('armName').textContent='arm '+me.arm+(me.arm==='A'?', the control':', the treatment');
+  $('outcome').textContent=me.clicked?'Your outcome is 1: you opened Publications.':'Your outcome so far is 0: you have not opened Publications.';
+  $('peekNote').textContent=peeking?'The headline above is now the one arm '+other+' sees.':'';
+  $('unblind').textContent=peeking?'Back to my arm':'Unblind me';
+}
+$('pubs').addEventListener('click',()=>{if(!peeking){me.clicked=true;saveMe()}showMe()});
+$('unblind').addEventListener('click',()=>{peeking=!peeking;showMe()});
+
+// ---------- the trial: Bernoulli outcomes, monitored after every visitor ----------
+const PA=.20,NMAX=4000,TAU2=.05*.05,ALPHA=.05,BURN=20,Z=1.959964;
+let delta=.05,sim=null;
+function newSim(seed){return{r:rng(seed),n:0,nA:0,nB:0,xA:0,xB:0,th:0,pn:1,pav:1,naiveFirst:0,naiveCount:0,stop:0,done:false,series:[]}}
+function visitor(s){                       // returns [naive half-width, always-valid half-width, reject now?], or null during burn-in
+  s.n++;
+  if(s.r()<.5){s.nA++;if(s.r()<PA)s.xA++}else{s.nB++;if(s.r()<PA+delta)s.xB++}
+  if(s.nA<BURN||s.nB<BURN)return null;
+  const qa=(s.xA+1)/(s.nA+2),qb=(s.xB+1)/(s.nB+2),V=qa*(1-qa)/s.nA+qb*(1-qb)/s.nB;
+  s.th=s.xB/s.nB-s.xA/s.nA;
+  const z=Math.abs(s.th)/Math.sqrt(V);s.pn=erfc(z/Math.SQRT2);
+  if(z>Z){s.naiveCount++;if(!s.naiveFirst)s.naiveFirst=s.n}
+  const lam=Math.sqrt(V/(V+TAU2))*Math.exp(TAU2*s.th*s.th/(2*V*(V+TAU2)));
+  s.pav=Math.min(s.pav,1,1/lam);
+  const hc=Math.sqrt(V*(V+TAU2)/TAU2*(2*Math.log(1/ALPHA)+Math.log((V+TAU2)/V)));
+  return[Z*Math.sqrt(V),hc,1/lam<ALPHA];
+}
+function advance(s,k){
+  for(let i=0;i<k&&!s.done;i++){
+    const h=visitor(s);
+    if(h&&h[2]){s.stop=s.n;s.done=true}
+    if(s.n>=NMAX)s.done=true;
+    if(h&&(s.n%10===0||s.done))s.series.push({n:s.n,th:s.th,hn:h[0],hc:h[1]});
+  }
+}
+
+function draw(){
+  readInk();
+  const{g,w,h}=fit($('chart'));if(!w)return;
+  const x0=52,x1=w-22,y0=8,y1=h-42,YR=.3;
+  const X=n=>x0+(x1-x0)*n/NMAX,Y=v=>y0+(y1-y0)*(1-(Math.min(YR,Math.max(-YR,v))+YR)/(2*YR));
+  const S=sim.series;
+  g.save();g.beginPath();g.rect(x0,y0,x1-x0,y1-y0);g.clip();
+  if(S.length>1){
+    g.beginPath();S.forEach((p,i)=>i?g.lineTo(X(p.n),Y(p.th+p.hc)):g.moveTo(X(p.n),Y(p.th+p.hc)));
+    for(let i=S.length-1;i>=0;i--)g.lineTo(X(S[i].n),Y(S[i].th-S[i].hc));
+    g.closePath();g.fillStyle=tint(INK.accent,.2);g.fill();
+  }
+  g.strokeStyle=INK.muted;g.lineWidth=.75;g.beginPath();g.moveTo(x0,Y(0));g.lineTo(x1,Y(0));g.stroke();
+  g.setLineDash([1,3]);g.lineWidth=1;g.beginPath();g.moveTo(x0,Y(delta));g.lineTo(x1,Y(delta));g.stroke();g.setLineDash([]);
+  if(S.length>1){
+    g.strokeStyle=INK.amber;g.setLineDash([4,3]);g.lineWidth=1;
+    for(const sg of [1,-1]){g.beginPath();S.forEach((p,i)=>i?g.lineTo(X(p.n),Y(p.th+sg*p.hn)):g.moveTo(X(p.n),Y(p.th+sg*p.hn)));g.stroke()}
+    g.setLineDash([]);
+    g.strokeStyle=INK.ink;g.lineWidth=1.5;g.lineJoin='round';g.beginPath();S.forEach((p,i)=>i?g.lineTo(X(p.n),Y(p.th)):g.moveTo(X(p.n),Y(p.th)));g.stroke();
+    const e=S[S.length-1];
+    if(sim.stop){g.lineWidth=.75;g.beginPath();g.moveTo(X(sim.stop),y0);g.lineTo(X(sim.stop),y1);g.stroke()}
+    g.fillStyle=INK.ink;g.beginPath();g.arc(X(e.n),Y(e.th),2.5,0,7);g.fill();
+  }
+  g.restore();
+  axes(g,{x0,y0,x1,y1,xt:[0,1000,2000,3000,4000].map(n=>[X(n),fmt(n)]),yt:[-.2,-.1,0,.1,.2].map(v=>[Y(v),v===0?'0':(v>0?'+':'−')+Math.abs(v*100)]),xlab:'Visitors enrolled',ylab:'Lift (percentage points)'});
+}
+const fmtP=p=>p<.001?'below 0.001':p.toFixed(3);
+function updateUi(){
+  const s=sim,rate=(x,n)=>n?(100*x/n).toFixed(1)+'%':'';
+  $('nA').textContent=fmt(s.nA);$('xA').textContent=fmt(s.xA);$('rA').textContent=rate(s.xA,s.nA);
+  $('nB').textContent=fmt(s.nB);$('xB').textContent=fmt(s.xB);$('rB').textContent=rate(s.xB,s.nB);
+  const ready=s.series.length>0,est=ready?' The estimated lift is '+pp(s.th)+' percentage points.':'';
+  let v;
+  if(s.stop)v='Stopped at visitor '+fmt(s.stop)+': the confidence sequence no longer includes zero, and arm '+(s.th>0?'B':'A')+' is ahead.'+est;
+  else if(s.done)v='No difference found: all '+fmt(NMAX)+' visitors are in and the sequence still includes zero.'+est;
+  else v='Enrolling, '+fmt(s.n)+' of '+fmt(NMAX)+' visitors. The sequence still includes zero.'+est;
+  if($('verdict').textContent!==v)$('verdict').textContent=v;
+  $('peek').innerHTML=!ready?'':'Always-valid <i>P</i> = '+s.pav.toFixed(3)+'. '+(s.naiveFirst?'A naive <i>P</i> value, checked after every visitor, first dipped below 0.05 at visitor '+fmt(s.naiveFirst)+' and has been there '+fmt(s.naiveCount)+' times (now '+fmtP(s.pn)+').':'A naive <i>P</i> value, checked after every visitor, has not dipped below 0.05 yet (now '+fmtP(s.pn)+').');
+  draw();
+}
+let raf=0,lastUi=0;
+function frame(now){
+  raf=0;advance(sim,calm?40:8);
+  if(sim.done||now-lastUi>90){updateUi();lastUi=now}
+  if(!sim.done)raf=requestAnimationFrame(frame);
+}
+function restart(){sim=newSim((Math.random()*2**31)|0);$('deltaOut').textContent=pp(delta)+' points';updateUi();if(!raf)raf=requestAnimationFrame(frame)}
+$('rerun').addEventListener('click',restart);
+$('delta').addEventListener('input',e=>{delta=+e.target.value;$('batchOut').textContent='';restart()});
+$('batch').addEventListener('click',()=>{
+  const R=200;let nv=0,av=0,stopSum=0;
+  for(let i=0;i<R;i++){
+    const s=newSim((Math.random()*2**31)|0);let hit=0;
+    while(s.n<NMAX){const h=visitor(s);if(h&&h[2]&&!hit)hit=s.n}
+    if(s.naiveFirst)nv++;if(hit){av++;stopSum+=hit}
+  }
+  const pct=k=>Math.round(100*k/R)+'%';
+  $('batchOut').textContent=delta===0
+    ?R+' A/A trials, so every rejection is a false positive. Naive peeking rejected in '+nv+' ('+pct(nv)+'). The always-valid test rejected in '+av+' ('+pct(av)+').'
+    :R+' trials with a true effect of '+pp(delta)+' points. Naive peeking rejected in '+nv+' ('+pct(nv)+'). The always-valid test rejected in '+av+' ('+pct(av)+')'+(av?', stopping at visitor '+fmt(Math.round(stopSum/av))+' on average.':'.');
+});
+if('ResizeObserver' in window)new ResizeObserver(()=>{if(sim)draw()}).observe($('chart'));
+onTheme(()=>{if(sim)draw()});
+
+loadMe();
+if(!me.arm){me.arm=Math.random()<.5?'A':'B';saveMe()}
+showMe();restart();
+</script>
+</body>
+</html>

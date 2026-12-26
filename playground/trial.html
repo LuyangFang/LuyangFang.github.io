@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The author: a single-participant study · Luyang Fang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{ /* the same quiet academic site as the homepage: one 640px left-aligned column, serif text, thin sans headings, hairlines. Each page has one live element; its two colours are the teal and amber of the homepage portrait */
+  --bg:#f6f6f4;--ink:#161a1d;--muted:#5e666c;--line:#d9dcda;--accent:#1f6f78;--amber:#a9661c;
+  --sans:"Jost","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Newsreader","Songti SC","Noto Serif CJK SC",Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0e11;--ink:#e9e4da;--muted:#9aa2a6;--line:#252b30;--accent:#7fc4c9;--amber:#e8a04c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0e11;--ink:#e9e4da;--muted:#9aa2a6;--line:#252b30;--accent:#7fc4c9;--amber:#e8a04c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.62 var(--serif);-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:28px 20px 72px}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top a{color:inherit;text-decoration:none}.top nav a:hover,.top a.name:hover{color:var(--ink)}a.btn{display:inline-block;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.top .name{font:300 21px/1.2 var(--sans);letter-spacing:.05em}
+.top nav{display:flex;gap:16px;font:400 14px/1.4 var(--sans);color:var(--muted)}
+.tag{display:inline-block;font:400 11px/1 var(--sans);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 8px;white-space:nowrap}
+h1{font:300 clamp(28px,8vw,36px)/1.16 var(--sans);letter-spacing:.03em;margin-top:34px;text-wrap:balance}
+.lede{margin-top:12px;max-width:34em}
+.sec{margin-top:44px}
+.sec>h2{font:500 15px/1.3 var(--sans);letter-spacing:.04em;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sans{font:400 13.5px/1.55 var(--sans);color:var(--muted)}
+.fig{margin-top:22px}
+.fig canvas{display:block;width:100%}
+.figcap{margin-top:10px;font:400 13px/1.55 var(--sans);color:var(--muted)}
+.figcap b{font-weight:500;color:var(--ink)}
+.key{display:inline-block;width:.7em;height:.7em;margin-right:.35em;background:var(--accent)}
+.key.amber{background:var(--amber)}.key.open{background:none;box-shadow:inset 0 0 0 1px var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.btn{appearance:none;font:400 14px/1 var(--sans);color:var(--ink);background:none;border:1px solid var(--muted);border-radius:6px;padding:10px 14px;cursor:pointer}
+.btn:hover,.btn[aria-pressed="true"]{border-color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.4;cursor:default}
+.text{appearance:none;background:none;border:0;padding:0;font:inherit;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:32px;margin:0;background:transparent;cursor:pointer}
+.range::-webkit-slider-runnable-track{height:1px;background:var(--muted)}
+.range::-moz-range-track{height:1px;background:var(--muted)}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--accent);border:0}
+.range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);border:0}
+.notes{margin-top:56px;font:400 14px/1.7 var(--sans);color:var(--muted)}
+.notes summary{display:inline-block;cursor:pointer;list-style:none;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.notes summary::-webkit-details-marker{display:none}
+.notes summary::after{content:" +"}
+.notes[open] summary::after{content:" \2212"}
+.notes p,.notes ul{margin-top:10px}
+.notes ul{padding-left:1.15em;display:flex;flex-direction:column;gap:6px}
+.kind{margin-top:34px;font:400 13.5px/1 var(--sans);color:var(--muted);display:flex;gap:10px;align-items:center}
+.kind+h1{margin-top:10px}
+.by{margin-top:14px;font:400 15px/1.5 var(--sans)}
+.dates{margin-top:4px}
+.abstract{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.item{margin-top:48px}
+.item>h2{font:400 13.5px/1.5 var(--sans)}
+.item>h2 b{font-weight:500}
+</style>
+<header class="top">
+  <a class="name" href="/">Luyang Fang</a>
+  <nav aria-label="Site"><a href="/">Home</a><a href="/playground/">Playground</a></nav>
+</header>
+
+<article>
+  <p class="kind">Article <span class="tag">Satire, simulated data</span></p>
+  <h1>The author: a single-participant, open-label observational study</h1>
+  <p class="by">Luyang Fang</p>
+  <p class="dates sans">Received: when asked. Accepted: reluctantly. Conflicts of interest: the author is also the participant.</p>
+  <p class="abstract">Personal websites usually describe their owner in prose. Here we report the author as a single-participant, open-label observational study. Of 212 research ideas assessed for eligibility, 64 underwent randomization to a careful version or a deadline version, and 39 (61%) reached publication. Ideas conceived after midnight were abandoned sooner than daytime ideas (median survival <span id="absNight"></span> versus <span id="absDay"></span> weeks; <span id="absP"></span>, log-rank test). We conclude that the author is a statistician who works on machine learning, and that ideas should be written down before midnight.</p>
+
+<style>
+.t1{width:100%;margin-top:10px;border-collapse:collapse;font:400 14.5px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.t1 thead th{text-align:left;font-weight:500;padding:9px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.t1 td,.t1 tbody th{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400;text-align:left}
+.t1 tr>:last-child{text-align:right;white-space:nowrap;padding-left:14px}
+.t1 tbody tr:last-child>*{border-bottom:1px solid var(--ink)}
+</style>
+  <section class="item">
+    <h2><b>Table 1.</b> Baseline characteristics of the author</h2>
+    <table class="t1">
+      <thead><tr><th scope="col">Characteristic</th><th scope="col">Author (<i>n</i> = 1)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Trained as a statistician, no. (%)</th><td>1 (100)</td></tr>
+        <tr><th scope="row">Works on machine learning, no. (%)</th><td>1 (100)</td></tr>
+        <tr><th scope="row">Coffee, cups per day, median (IQR)</th><td>3 (2–4)</td></tr>
+        <tr><th scope="row">Open browser tabs, median (IQR)</th><td>47 (31–88)</td></tr>
+        <tr><th scope="row">Says “it depends”, times per week, mean ± s.d.</th><td>11.4 ± 3.2</td></tr>
+        <tr><th scope="row">Unfinished drafts, no.</th><td>6</td></tr>
+        <tr><th scope="row">Considers own priors weakly informative, no. (%)</th><td>1 (100)</td></tr>
+        <tr><th scope="row">Missing data</th><td>None</td></tr>
+      </tbody>
+    </table>
+    <p class="figcap">IQR, interquartile range. In line with CONSORT guidance, <i>P</i> values for baseline characteristics are not reported; with <i>n</i> = 1 there is also nothing to compare. Missing values were resolved by asking the author.</p>
+  </section>
+
+<style>
+.flow{display:flex;flex-direction:column;align-items:stretch;font:400 13px/1.4 var(--sans)}
+.stage{font:500 13px/1 var(--sans);color:var(--muted)}
+.flow>.stage{margin-bottom:8px;text-align:center}
+.fbox{position:relative;border:1px solid var(--muted);border-radius:3px;background:var(--bg);padding:9px 10px}
+.fbox b{font-weight:500}
+.fbox ul{margin:4px 0 0;padding-left:1.1em;color:var(--muted)}
+.fbox.mid{align-self:center;width:min(100%,310px);text-align:center}
+.branch{position:relative;padding:10px 0}
+.branch::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--muted)}
+.branch .fbox{margin-left:calc(50% + 14px)}
+.branch .fbox::before{content:"";position:absolute;left:-15px;top:18px;width:14px;border-top:1px solid var(--muted)}
+.split{position:relative;height:14px;margin:14px calc(25% - 3px) 0;border:1px solid var(--muted);border-bottom:0}
+.split::before{content:"";position:absolute;left:50%;top:-15px;height:14px;border-left:1px solid var(--muted)}
+.arms{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+.arms .stage{grid-column:1/-1;height:30px;display:flex;align-items:center;justify-content:center}
+.arms .fbox::before{content:"";position:absolute;left:50%;top:-31px;height:30px;border-left:1px solid var(--muted)}
+.arms .fbox.a{border-top:3px solid var(--accent)}
+.arms .fbox.b{border-top:3px solid var(--amber)}
+.arms .fbox.a::before,.arms .fbox.b::before{top:-33px}
+</style>
+  <section class="item">
+    <div class="flow" role="img" aria-label="CONSORT flow diagram: 212 ideas assessed, 148 excluded, 64 randomized into two arms of 32; 21 and 18 published.">
+      <div class="stage">Enrollment</div>
+      <div class="fbox mid">Research ideas assessed for eligibility (<i>n</i>&nbsp;=&nbsp;212)</div>
+      <div class="branch">
+        <div class="fbox"><b>Excluded (<i>n</i>&nbsp;=&nbsp;148)</b>
+          <ul><li>Already published by someone else (<i>n</i>&nbsp;=&nbsp;61)</li><li>Not feasible (<i>n</i>&nbsp;=&nbsp;47)</li><li>Could not read own notes (<i>n</i>&nbsp;=&nbsp;40)</li></ul>
+        </div>
+      </div>
+      <div class="fbox mid">Underwent randomization (<i>n</i>&nbsp;=&nbsp;64)</div>
+      <div class="split"></div>
+      <div class="arms">
+        <div class="stage">Allocation</div>
+        <div class="fbox a"><b>Careful version (<i>n</i>&nbsp;=&nbsp;32)</b><ul><li>Received it (<i>n</i>&nbsp;=&nbsp;29)</li><li>Deadline moved up (<i>n</i>&nbsp;=&nbsp;3)</li></ul></div>
+        <div class="fbox b"><b>Deadline version (<i>n</i>&nbsp;=&nbsp;32)</b><ul><li>Received it (<i>n</i>&nbsp;=&nbsp;32)</li></ul></div>
+        <div class="stage">Follow-up</div>
+        <div class="fbox"><b>Abandoned (<i>n</i>&nbsp;=&nbsp;11)</b><ul><li>Scooped (<i>n</i>&nbsp;=&nbsp;4)</li><li>Data never arrived (<i>n</i>&nbsp;=&nbsp;7)</li></ul></div>
+        <div class="fbox"><b>Abandoned (<i>n</i>&nbsp;=&nbsp;14)</b><ul><li>Rejected by reviewer 2 (<i>n</i>&nbsp;=&nbsp;6)</li><li>Code no longer runs (<i>n</i>&nbsp;=&nbsp;8)</li></ul></div>
+        <div class="stage">Analysis</div>
+        <div class="fbox"><b>Published (<i>n</i>&nbsp;=&nbsp;21)</b></div>
+        <div class="fbox"><b>Published (<i>n</i>&nbsp;=&nbsp;18)</b></div>
+      </div>
+    </div>
+    <p class="figcap"><b>Figure 1.</b> Screening, randomization and follow-up of research ideas. Ideas were allocated 1:1 to a careful version (<span class="key"></span>teal) or a deadline version (<span class="key amber"></span>amber).</p>
+  </section>
+
+  <section class="item">
+    <div class="fig" style="margin-top:0"><canvas id="km" style="height:320px" role="img" aria-label="Kaplan-Meier curves with confidence bands: ideas conceived after midnight are abandoned much sooner than daytime ideas."></canvas></div>
+    <p class="figcap"><b>Figure 2.</b> Kaplan–Meier estimates of the probability that an idea is still alive, for daytime ideas (<span class="key"></span>teal, <i>n</i>&nbsp;=&nbsp;60) and ideas conceived after midnight (<span class="key amber"></span>amber, <i>n</i>&nbsp;=&nbsp;60). The event is abandonment. Shading, 95% confidence intervals (Greenwood). Tick marks, censoring at the data cutoff. Median survival was <span id="capDay"></span> and <span id="capNight"></span> weeks, respectively (<span id="capP"></span>, two-sided log-rank test).</p>
+  </section>
+</article>
+
+<details class="notes">
+  <summary>How this works</summary>
+  <p>Everything on this page is made up except the statistics. Table 1 and Figure 1 are jokes. Figure 2 is computed live in your browser from a simulated cohort (exponential times to abandonment, uniform censoring, cutoff at 52 weeks).</p>
+  <ul>
+    <li>The curves use the Kaplan–Meier product-limit estimator, with Greenwood 95% confidence intervals and a two-sided log-rank test.</li>
+    <li>The code was checked against Freireich’s 6-MP leukaemia data (log-rank χ² = 16.79).</li>
+  </ul>
+</details>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rng(seed){let s=seed>>>0;return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const INK={};                                    // the theme's colours, read again before each drawing
+function readInk(){const cs=getComputedStyle(document.documentElement);for(const k of ['bg','ink','muted','line','accent','amber','sans'])INK[k]=cs.getPropertyValue('--'+k).trim();return INK}
+const tint=(hex,a)=>{const n=parseInt(hex.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+function fit(cv){                                // size a canvas to its CSS box at the device pixel ratio, and clear it
+  const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(window.devicePixelRatio||1,3);
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);return{g,w,h};
+}
+function axes(g,o){                              // quiet figure axes: left and bottom spines, outward ticks, no gridlines
+  g.strokeStyle=INK.muted;g.fillStyle=INK.muted;g.lineWidth=.75;g.font='12px '+INK.sans;g.setLineDash([]);
+  g.beginPath();g.moveTo(o.x0,o.y0);g.lineTo(o.x0,o.y1);g.lineTo(o.x1,o.y1);g.stroke();
+  g.textAlign='center';g.textBaseline='top';
+  for(const[x,l]of o.xt){g.beginPath();g.moveTo(x,o.y1);g.lineTo(x,o.y1+4);g.stroke();g.fillText(l,x,o.y1+7)}
+  if(o.xlab)g.fillText(o.xlab,(o.x0+o.x1)/2,o.y1+25);
+  g.textAlign='right';g.textBaseline='middle';
+  for(const[y,l]of o.yt){g.beginPath();g.moveTo(o.x0,y);g.lineTo(o.x0-4,y);g.stroke();g.fillText(l,o.x0-7,y)}
+  if(o.ylab){g.save();g.translate(7,(o.y0+o.y1)/2);g.rotate(-Math.PI/2);g.textAlign='center';g.fillText(o.ylab,0,0);g.restore()}
+}
+function onTheme(fn){matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',fn);new MutationObserver(fn).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fn)}
+
+// ---------- sample cohort: exponential time to abandonment, uniform censoring, cutoff at 52 weeks ----------
+function cohort(seed,n,meanWeeks){
+  const r=rng(seed),t=[],e=[];
+  for(let i=0;i<n;i++){const T=-Math.log(1-r())*meanWeeks,C=Math.min(52,8+r()*72);t.push(Math.max(.1,Math.round(Math.min(T,C)*10)/10));e.push(T<=C?1:0)}
+  return{t,e};
+}
+// ---------- Kaplan-Meier product-limit estimator with Greenwood standard errors ----------
+function km(times,events){
+  const idx=times.map((_,i)=>i).sort((a,b)=>times[a]-times[b]||events[b]-events[a]);
+  let n=times.length,s=1,gw=0,i=0;const steps=[{t:0,s:1,se:0}],cens=[];
+  while(i<idx.length){
+    const t=times[idx[i]];let d=0,c=0,j=i;
+    while(j<idx.length&&times[idx[j]]===t){events[idx[j]]?d++:c++;j++}
+    if(d){s*=1-d/n;if(n>d)gw+=d/(n*(n-d));steps.push({t,s,se:s*Math.sqrt(gw)})}
+    if(c)cens.push({t,s});
+    n-=d+c;i=j;
+  }
+  return{steps,cens};
+}
+const medianOf=k=>{const s=k.steps.find(s=>s.s<=.5);return s?s.t:null};
+// ---------- two-group log-rank test ----------
+function erfc(x){const t=1/(1+.3275911*x);return(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x)}
+function logrank(a,b){
+  const all=[...a.t.map((t,i)=>[t,a.e[i],0]),...b.t.map((t,i)=>[t,b.e[i],1])];
+  const ts=[...new Set(all.filter(x=>x[1]).map(x=>x[0]))];let O=0,E=0,V=0;
+  for(const t of ts){
+    let n=0,n1=0,d=0,d1=0;
+    for(const x of all){if(x[0]>=t){n++;if(!x[2])n1++}if(x[0]===t&&x[1]){d++;if(!x[2])d1++}}
+    O+=d1;E+=d*n1/n;if(n>1)V+=d*(n1/n)*(1-n1/n)*(n-d)/(n-1);
+  }
+  const chi=(O-E)**2/V;return{chi,p:erfc(Math.sqrt(chi/2))};
+}
+
+const day=cohort(5,60,45),night=cohort(105,60,13);
+const kd=km(day.t,day.e),kn=km(night.t,night.e),lr=logrank(day,night);
+const fmtP=p=>p<.001?'<i>P</i> < 0.001':'<i>P</i> = '+p.toFixed(p<.01?3:2);
+const fmtM=m=>m==null?'not reached':m.toFixed(1);
+$('absDay').textContent=$('capDay').textContent=fmtM(medianOf(kd));
+$('absNight').textContent=$('capNight').textContent=fmtM(medianOf(kn));
+$('absP').innerHTML=$('capP').innerHTML=fmtP(lr.p);
+
+function drawKM(){
+  readInk();
+  const{g,w,h}=fit($('km'));if(!w)return;
+  const RISK=62,x0=52,x1=w-14,y0=8,y1=h-48-RISK,TMAX=52,ticks=[0,13,26,39,52];
+  const X=t=>x0+(x1-x0)*t/TMAX,Y=s=>y0+(y1-y0)*(1-s);
+  const endOf=k=>Math.max(k.steps.at(-1).t,...k.cens.map(c=>c.t));
+  const band=(k,color)=>{                       // stepwise 95% confidence band
+    const end=endOf(k),up=[],lo=[];
+    k.steps.forEach((s,i)=>{const nx=i+1<k.steps.length?k.steps[i+1].t:end,u=Math.min(1,s.s+1.96*s.se),l=Math.max(0,s.s-1.96*s.se);up.push([s.t,u],[nx,u]);lo.push([s.t,l],[nx,l])});
+    g.beginPath();up.forEach(([t,v],i)=>i?g.lineTo(X(t),Y(v)):g.moveTo(X(t),Y(v)));lo.reverse().forEach(([t,v])=>g.lineTo(X(t),Y(v)));g.closePath();
+    g.fillStyle=tint(color,.15);g.fill();
+  };
+  const curve=(k,color)=>{
+    g.strokeStyle=color;g.lineWidth=1.5;g.lineJoin='miter';g.beginPath();g.moveTo(X(0),Y(1));
+    let last=1;for(const s of k.steps.slice(1)){g.lineTo(X(s.t),Y(last));g.lineTo(X(s.t),Y(s.s));last=s.s}
+    g.lineTo(X(endOf(k)),Y(last));g.stroke();
+    g.lineWidth=1;for(const c of k.cens){g.beginPath();g.moveTo(X(c.t),Y(c.s)-4);g.lineTo(X(c.t),Y(c.s)+4);g.stroke()}
+  };
+  band(kd,INK.accent);band(kn,INK.amber);curve(kd,INK.accent);curve(kn,INK.amber);
+  axes(g,{x0,y0,x1,y1,xt:ticks.map(t=>[X(t),String(t)]),yt:[0,.25,.5,.75,1].map(s=>[Y(s),s.toFixed(2)]),xlab:'Time since conception (weeks)',ylab:'Probability idea is alive'});
+  // number at risk under the x ticks: coloured keys, plain numerals
+  const yr=h-RISK+10;g.fillStyle=INK.muted;g.textBaseline='middle';g.textAlign='left';g.font='500 12px '+INK.sans;g.fillText('No. at risk',0,yr);
+  g.font='12px '+INK.sans;
+  [[day,INK.accent],[night,INK.amber]].forEach(([c,color],row)=>{
+    const y=yr+18+row*17;g.fillStyle=color;g.fillRect(0,y-4,8,8);g.fillStyle=INK.ink;g.textAlign='center';
+    for(const t of ticks)g.fillText(String(c.t.filter(x=>x>=t).length),X(t),y);
+  });
+}
+drawKM();
+if('ResizeObserver' in window)new ResizeObserver(drawKM).observe($('km'));
+onTheme(drawKM);
+</script>
+</body>
+</html>

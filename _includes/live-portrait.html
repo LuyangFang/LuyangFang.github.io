@@ -1,0 +1,17 @@
+{% comment %}
+  Live portrait for the homepage sidebar, turned on by `live_portrait: true` in a page's front matter.
+  For a few seconds a tiny neural network learns the photo in the visitor's browser, then the photo
+  itself fades in. Without JavaScript, or with reduced motion, the photo simply shows.
+  Script: assets/js/live-portrait.js and live-portrait-worker.js. Photo: images/portrait.jpg (4:5).
+  The caption sits in author-profile.html, after the links.
+{% endcomment %}
+<script>if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('lp-js');</script>
+<div class="live-portrait" data-worker="{{ base_path }}/assets/js/live-portrait-worker.js">
+  <canvas class="lp-still" width="96" height="120" aria-hidden="true"></canvas>
+  <canvas class="lp-bloom" width="48" height="60" aria-hidden="true"></canvas>
+  <img src="{{ base_path }}/images/portrait.jpg" width="400" height="500" alt="{{ author.name }}">
+  <span class="lp-veil" aria-hidden="true"></span>
+  <span class="lp-grain" aria-hidden="true"></span>
+  <span class="lp-bar" aria-hidden="true"></span>
+</div>
+<script src="{{ base_path }}/assets/js/live-portrait.js" defer></script>
